@@ -33,6 +33,14 @@ For a bound $1/D$, the guaranteed count is $\lfloor N/D\rfloor$. In the notation
 
 The $K=6,7,8,12$ bounds use $(N/5,N)$ and the same time limits as $K=5$. The results with $K\ge72$ count odd starts below $N$ within $\lfloor10.46\ln n\rfloor$ and $\lfloor3.4881\ln n\rfloor$ steps respectively.
 
+## How far do most orbits descend?
+
+More than **50.8730%** of positive integers visit a number below $2^{433}$. Raise the threshold to $2^{640}$ and the proportion exceeds **99.9071%**. These are limiting proportions, unchanged on every fixed arithmetic progression.
+
+There is a reason the last fraction of a percent matters. If just one orbit stays at or above a fixed threshold forever, a positive proportion of all starts do too. So a proof that 100% visit below one fixed threshold would force every orbit into a cycle. Taking the threshold to be 2 would settle Collatz.
+
+[Seven thresholds and the proof](https://github.com/anotb/collatz-density-local/tree/71f5850426af2ca6e1cd61380e5911019e96f785/Level/Descent) · [Lean statements](https://github.com/anotb/collatz-density-local/blob/71f5850426af2ca6e1cd61380e5911019e96f785/Level/Descent/Results.lean)
+
 ## Verifying the results
 
 The [Lean packages](lean) are Git submodules. The table links each result to the version that proved it. To check the latest proof with [elan](https://github.com/leanprover/elan), run
@@ -43,6 +51,7 @@ cd collatz-density/lean/collatz-density-local
 lake exe cache get
 lake build Challenge Solution
 lake build Level.Short.Audit
+lake build Level.Descent.Results
 ```
 
 The audit expands the definitions of both maps and prints the axioms of the proof.
