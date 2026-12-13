@@ -2,11 +2,11 @@
 
 For every positive integer $N$, at least
 
-$$\left\lfloor\frac{N}{2^{2^{32}}}\right\rfloor \qquad \left[\text{now } \left\lfloor\frac{N}{2^{862\,127\,422}}\right\rfloor^{*}\right]$$
+$$\left\lfloor\frac{N}{2^{2^{32}}}\right\rfloor \qquad \left[\text{now } \left\lfloor\frac{N}{2^{862{,}127{,}422}}\right\rfloor^{*}\right]$$
 
 odd integers $n$ in $(N/3,N)$ reach 1 within both $\lfloor10.42818\ln n\rfloor$ ordinary Collatz steps and $\lfloor3.47606\ln n\rfloor$ Syracuse steps.
 
-**∗ 13 December 2026.** The [new Lean proof](https://github.com/anotb/collatz-density-local/blob/aeca071a5b02e89c5947f41018f67d0acfd660b0/Solution.lean) keeps both time limits. We work backwards from 5 and count paths through many numbers that reach 5 after the same number of Syracuse steps. Each path visits 5 at most once, so the counts do not overlap. [How the bound is obtained](https://github.com/anotb/collatz-density-local/tree/aeca071a5b02e89c5947f41018f67d0acfd660b0#counting-paths-through-5)
+**∗ 13 December 2026.** The paper counts starting values whose paths pass through one chosen number on the way to 1. In the [new proof](https://github.com/anotb/collatz-density-local/tree/aeca071a5b02e89c5947f41018f67d0acfd660b0#counting-paths-through-5), we work backwards from 5 and find many numbers that reach it in the same number of Syracuse steps. We can add their counts. A path through two of them would visit 5 twice, but 5 goes straight to 1.
 
 [Fourier cancellation and entropy in the Collatz inverse tree](additive-routing/collatz-routing.pdf) · [LaTeX](additive-routing/collatz-routing.tex) · [Lean proof of the paper’s bound](https://github.com/anotb/collatz-density-local/tree/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a)
 
@@ -14,22 +14,22 @@ Rahil Banthia, December 2026
 
 ## Results
 
-The [first paper](collatz-density.pdf) writes the denominator as $2^{2^{2^K}}$. The two latest bounds both give $K=5$. The exponent of 2 has fallen from $2^{32}=4\,294\,967\,296$ to $862\,127\,422$.
+For a bound $1/D$, the guaranteed count is $\lfloor N/D\rfloor$. In the notation of the [first paper](collatz-density.pdf), $K$ is the least integer with $D\le 2^{2^{2^K}}$.
 
-| $K$ | Method | Verification |
-|---:|---|---|
-| **5** | Blocks of ten inverse steps and disjoint families of paths | Lean 4, [collatz-density-local](https://github.com/anotb/collatz-density-local/tree/aeca071a5b02e89c5947f41018f67d0acfd660b0) |
-| 5 | Weighted Fourier sums and entropy growth | Lean 4, [collatz-density-local](https://github.com/anotb/collatz-density-local/tree/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a) |
-| 6 | Cancellation at the last bit and nine-step routing | Lean 4, [collatz-density-local](https://github.com/anotb/collatz-density-local/tree/f0f8127b470cc04accb512cb0afad719eb4f3ae0) |
-| 7 | Binary Fourier cancellation and 20-step routing | Lean 4, [collatz-density-local](https://github.com/anotb/collatz-density-local/tree/c0aeca6505e1321f2a0dcb755c075cf90b7c8e88) |
-| 8 | Weighted binary routing | Lean 4, [collatz-density-local](https://github.com/anotb/collatz-density-local/tree/5923aba8dfe748ceb39659bfe8f174524b462c99) |
-| 12 | Signed binary routing | Lean 4, [collatz-density-local](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502) |
-| 72 | Finite exponential-sum estimates with the hybrid Fourier bound | Paper and [GPU certificate](https://github.com/anotb/collatz-hybrid-certificate) |
-| 87 | Explicit Vinogradov estimates at fixed binary time | Lean 4, [collatz-density-87](https://github.com/anotb/collatz-density-87/tree/b4f13fb5773eef57d9d4f98de1f6d2850a8ec2ce) |
-| 94 | Iterated differencing with the hybrid Fourier bound | Paper and [GPU certificate](https://github.com/anotb/collatz-hybrid-certificate) |
-| 116 | Counting in blocks of fixed binary length | Lean 4, [collatz-density-116](https://github.com/anotb/collatz-density-116/tree/501d4ec4adde02e97df3195695ce84460321a9c8) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000043&version=1) |
-| 156 | Constructing a predecessor in several steps | Lean 4, [collatz-density-156](https://github.com/anotb/collatz-density-156/tree/bd126fa5636426b91b5911eaa1ba5340e9cc7d7f) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000024&version=1) |
-| 163 | Kenny Lau’s explicit density theorem | Lean 4, [Axiom Math](https://github.com/AxiomMath/CollatzPositiveDensity) |
+| $K$ | Lower bound | Method | Proof |
+|---:|---:|---|---|
+| **5** | $1/2^{862{,}127{,}422}$ | Counting disjoint families of paths through 5 | [Lean 4](https://github.com/anotb/collatz-density-local/tree/aeca071a5b02e89c5947f41018f67d0acfd660b0) |
+| 5 | $1/2^{2^{32}}$ | Weighted Fourier sums and entropy growth | [Lean 4](https://github.com/anotb/collatz-density-local/tree/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a) |
+| 6 | $1/2^{2^{64}}$ | Cancellation at the last bit and nine-step routing | [Lean 4](https://github.com/anotb/collatz-density-local/tree/f0f8127b470cc04accb512cb0afad719eb4f3ae0) |
+| 7 | $1/2^{2^{128}}$ | Binary Fourier cancellation and 20-step routing | [Lean 4](https://github.com/anotb/collatz-density-local/tree/c0aeca6505e1321f2a0dcb755c075cf90b7c8e88) |
+| 8 | $1/2^{2^{253}}$ | Weighted binary routing | [Lean 4](https://github.com/anotb/collatz-density-local/tree/5923aba8dfe748ceb39659bfe8f174524b462c99) |
+| 12 | $1/2^{2^{2560}}$ | Signed binary routing | [Lean 4](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502) |
+| 72 | $1/2^{2^{2^{72}}}$ | Finite exponential-sum estimates with the hybrid Fourier bound | Paper and [GPU certificate](https://github.com/anotb/collatz-hybrid-certificate) |
+| 87 | $1/2^{2^{2^{87}}}$ | Explicit Vinogradov estimates at fixed binary time | [Lean 4](https://github.com/anotb/collatz-density-87/tree/b4f13fb5773eef57d9d4f98de1f6d2850a8ec2ce) |
+| 94 | $1/2^{2^{2^{94}}}$ | Iterated differencing with the hybrid Fourier bound | Paper and [GPU certificate](https://github.com/anotb/collatz-hybrid-certificate) |
+| 116 | $1/2^{2^{2^{116}}}$ | Counting in blocks of fixed binary length | [Lean 4](https://github.com/anotb/collatz-density-116/tree/501d4ec4adde02e97df3195695ce84460321a9c8) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000043&version=1) |
+| 156 | $1/2^{2^{2^{156}}}$ | Constructing a predecessor in several steps | [Lean 4](https://github.com/anotb/collatz-density-156/tree/bd126fa5636426b91b5911eaa1ba5340e9cc7d7f) · [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-11-000024&version=1) |
+| 163 | $1/2^{2^{2^{163}}}$ | Kenny Lau’s explicit density theorem | [Axiom Math, Lean 4](https://github.com/AxiomMath/CollatzPositiveDensity) |
 
 The $K=6,7,8,12$ bounds use $(N/5,N)$ and the same time limits as $K=5$. The results with $K\ge72$ count odd starts below $N$ within $\lfloor10.46\ln n\rfloor$ and $\lfloor3.4881\ln n\rfloor$ steps respectively.
 
