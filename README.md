@@ -2,25 +2,24 @@
 
 For every positive integer $N$, at least
 
-$$\left\lfloor\frac{N}{2^{2^{32}}}\right\rfloor$$
+$$\left\lfloor\frac{N}{2^{2^{32}}}\right\rfloor \qquad \left[\text{now } \left\lfloor\frac{N}{2^{862\,127\,422}}\right\rfloor^{*}\right]$$
 
 odd integers $n$ in $(N/3,N)$ reach 1 within both $\lfloor10.42818\ln n\rfloor$ ordinary Collatz steps and $\lfloor3.47606\ln n\rfloor$ Syracuse steps.
 
-[Fourier cancellation and entropy in the Collatz inverse tree](additive-routing/collatz-routing.pdf) · [LaTeX](additive-routing/collatz-routing.tex) · [Lean 4](https://github.com/anotb/collatz-density-local/tree/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a)
+**∗ 13 December 2026.** The [new Lean proof](https://github.com/anotb/collatz-density-local/blob/aeca071a5b02e89c5947f41018f67d0acfd660b0/Solution.lean) keeps both time limits. We work backwards from 5 and count paths through many numbers that reach 5 after the same number of Syracuse steps. Each path visits 5 at most once, so the counts do not overlap. [How the bound is obtained](https://github.com/anotb/collatz-density-local/tree/aeca071a5b02e89c5947f41018f67d0acfd660b0#counting-paths-through-5)
+
+[Fourier cancellation and entropy in the Collatz inverse tree](additive-routing/collatz-routing.pdf) · [LaTeX](additive-routing/collatz-routing.tex) · [Lean proof of the paper’s bound](https://github.com/anotb/collatz-density-local/tree/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a)
 
 Rahil Banthia, December 2026
 
-## The bound
-
-The [first paper](collatz-density.pdf) writes the denominator as $2^{2^{2^K}}$. Here $32=2^5$, giving **$K=5$**. The [previous version](https://github.com/anotb/collatz-density/blob/a0496a7108e65be857dc2e69d7c692f1d4758ba1/additive-routing/collatz-routing.pdf) gave $K=6$ on $(N/5,N)$. The stronger bound holds even if we leave out the first third of the range.
-
-We count paths that pass through a particular odd integer $t$ on their way to 1. The lower bound is proportional to $N/t$, so we want $t$ as small as possible. At $K=6$ the construction had to control 504,135,000 ternary digits of $t$. A Fourier estimate that keeps track of the number of divisions by two brings this down to **99,652 digits**. An entropy argument then gives a short enough path from $t$ to 1.
-
 ## Results
+
+The [first paper](collatz-density.pdf) writes the denominator as $2^{2^{2^K}}$. The two latest bounds both give $K=5$. The exponent of 2 has fallen from $2^{32}=4\,294\,967\,296$ to $862\,127\,422$.
 
 | $K$ | Method | Verification |
 |---:|---|---|
-| **5** | Weighted Fourier sums and entropy growth | Lean 4, [collatz-density-local](https://github.com/anotb/collatz-density-local/tree/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a) |
+| **5** | Blocks of ten inverse steps and disjoint families of paths | Lean 4, [collatz-density-local](https://github.com/anotb/collatz-density-local/tree/aeca071a5b02e89c5947f41018f67d0acfd660b0) |
+| 5 | Weighted Fourier sums and entropy growth | Lean 4, [collatz-density-local](https://github.com/anotb/collatz-density-local/tree/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a) |
 | 6 | Cancellation at the last bit and nine-step routing | Lean 4, [collatz-density-local](https://github.com/anotb/collatz-density-local/tree/f0f8127b470cc04accb512cb0afad719eb4f3ae0) |
 | 7 | Binary Fourier cancellation and 20-step routing | Lean 4, [collatz-density-local](https://github.com/anotb/collatz-density-local/tree/c0aeca6505e1321f2a0dcb755c075cf90b7c8e88) |
 | 8 | Weighted binary routing | Lean 4, [collatz-density-local](https://github.com/anotb/collatz-density-local/tree/5923aba8dfe748ceb39659bfe8f174524b462c99) |
@@ -43,7 +42,7 @@ git clone --recursive https://github.com/anotb/collatz-density.git
 cd collatz-density/lean/collatz-density-local
 lake exe cache get
 lake build Challenge Solution
-lake build Level.Five.Audit
+lake build Level.Short.Audit
 ```
 
 The audit expands the definitions of both maps and prints the axioms of the proof.
@@ -84,7 +83,7 @@ Section 7 of [Cinna Davis’s notes](https://github.com/1337isnot1337/collatz) g
 
 ## Use of AI
 
-Rahil Banthia directed the research. OpenAI’s GPT via Codex developed the Fourier estimates, the entropy argument and the count, wrote the Lean proofs and helped write the paper. Separate instances of GPT and Anthropic’s Claude Opus reviewed the arguments. The first paper also used Claude via Claude Code and Google’s Gemini via Antigravity. [The formalization record](https://github.com/anotb/collatz-density-local/blob/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a/formalization.yaml) gives details.
+Rahil Banthia directed the research. OpenAI’s GPT via Codex developed the Fourier estimates, the entropy argument and the count, wrote the Lean proofs and helped write the paper. Separate instances of GPT and Anthropic’s Claude Opus reviewed the arguments. The first paper also used Claude via Claude Code and Google’s Gemini via Antigravity. [The formalization record](https://github.com/anotb/collatz-density-local/blob/aeca071a5b02e89c5947f41018f67d0acfd660b0/formalization.yaml) gives details.
 
 ## License
 
