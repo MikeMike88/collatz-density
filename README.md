@@ -36,11 +36,13 @@ The $K=6,7,8,12$ bounds use $(N/5,N)$ and the same time limits as $K=5$. The res
 
 ## How far do most orbits descend?
 
-More than **50.8730%** of positive integers visit a number below $2^{433}$. Raise the threshold to $2^{640}$ and the proportion exceeds **99.9071%**. These are limiting proportions, unchanged on every fixed arithmetic progression.
+More than **99.901%** of positive integers eventually get below $2^{565}$. More than **51.405%** get below $2^{386}$. The same limiting proportions hold on every fixed arithmetic progression.
 
-There is a reason the last fraction of a percent matters. If just one orbit stays at or above a fixed threshold forever, a positive proportion of all starts do too. So a proof that 100% visit below one fixed threshold would force every orbit into a cycle. Taking the threshold to be 2 would settle Collatz.
+The earlier bounds were $2^{640}$ for 99.9% and $2^{433}$ for half. The main saving came from tracking which paths merge, so we can count the steps they share just once.
 
-[Seven thresholds and the proof](https://github.com/anotb/collatz-density-local/tree/71f5850426af2ca6e1cd61380e5911019e96f785/Level/Descent) · [Lean statements](https://github.com/anotb/collatz-density-local/blob/71f5850426af2ca6e1cd61380e5911019e96f785/Level/Descent/Results.lean)
+If one orbit stays at or above a fixed cutoff forever, a positive proportion of starts do too. So proving that 100% get below a fixed cutoff would force every orbit into a cycle. A cutoff of 2 would settle Collatz.
+
+[Nine thresholds and the proof](https://github.com/anotb/collatz-density-local/tree/13d5a77337e26bec24e11c0b70c441deddf3a15c/Level/Descent) · [Lean statements](https://github.com/anotb/collatz-density-local/blob/13d5a77337e26bec24e11c0b70c441deddf3a15c/Level/Descent/Thresholds/Visits.lean)
 
 ## Verifying the results
 
