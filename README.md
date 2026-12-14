@@ -2,11 +2,11 @@
 
 For every positive integer $N$, at least
 
-$$\left\lfloor\frac{N}{2^{2^{32}}}\right\rfloor \qquad \left[\text{now } \left\lfloor\frac{N}{2^{862{,}127{,}422}}\right\rfloor^{*}\right]$$
+$$\left\lfloor\frac{N}{2^{2^{32}}}\right\rfloor \qquad \left[\text{now } \left\lfloor\frac{N}{2^{414{,}806}}\right\rfloor^{*}\right]$$
 
 odd integers $n$ in $(N/3,N)$ reach 1 within both $\lfloor10.42818\ln n\rfloor$ ordinary Collatz steps and $\lfloor3.47606\ln n\rfloor$ Syracuse steps.
 
-**∗ 13 December 2026.** The paper counts starting values whose paths pass through one chosen number on the way to 1. In the [new proof](https://github.com/anotb/collatz-density-local/tree/aeca071a5b02e89c5947f41018f67d0acfd660b0#counting-paths-through-5), we work backwards from 5 and find many numbers that reach it in the same number of Syracuse steps. We can add their counts. A path through two of them would visit 5 twice, but 5 goes straight to 1.
+**∗** The [new proof](https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89#from-259526215-digits-to-124870) brings the denominator down from 259,526,215 digits to **124,870**. We still work backwards from 5, but we can now stop each branch at a different depth. The bigger saving comes from how we find paths into the tree. We used to specify 99,652 digits in base 3. Now 2,400 suffice.
 
 [Fourier cancellation and entropy in the Collatz inverse tree](additive-routing/collatz-routing.pdf) · [LaTeX](additive-routing/collatz-routing.tex) · [Lean proof of the paper’s bound](https://github.com/anotb/collatz-density-local/tree/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a)
 
@@ -18,7 +18,8 @@ For a bound $1/D$, the guaranteed count is $\lfloor N/D\rfloor$. In the notation
 
 | $K$ | Lower bound | Method | Proof |
 |---:|---:|---|---|
-| **5** | $1/2^{862{,}127{,}422}$ | Counting disjoint families of paths through 5 | [Lean 4](https://github.com/anotb/collatz-density-local/tree/aeca071a5b02e89c5947f41018f67d0acfd660b0) |
+| **5** | $1/2^{414{,}806}$ | Choosing paths in two stages, at 600 and 2,400 ternary digits | [Lean 4](https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89) |
+| 5 | $1/2^{862{,}127{,}422}$ | Counting disjoint families of paths through 5 | [Lean 4](https://github.com/anotb/collatz-density-local/tree/aeca071a5b02e89c5947f41018f67d0acfd660b0) |
 | 5 | $1/2^{2^{32}}$ | Weighted Fourier sums and entropy growth | [Lean 4](https://github.com/anotb/collatz-density-local/tree/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a) |
 | 6 | $1/2^{2^{64}}$ | Cancellation at the last bit and nine-step routing | [Lean 4](https://github.com/anotb/collatz-density-local/tree/f0f8127b470cc04accb512cb0afad719eb4f3ae0) |
 | 7 | $1/2^{2^{128}}$ | Binary Fourier cancellation and 20-step routing | [Lean 4](https://github.com/anotb/collatz-density-local/tree/c0aeca6505e1321f2a0dcb755c075cf90b7c8e88) |
@@ -50,7 +51,7 @@ git clone --recursive https://github.com/anotb/collatz-density.git
 cd collatz-density/lean/collatz-density-local
 lake exe cache get
 lake build Challenge Solution
-lake build Level.Short.Audit
+lake build Level.Count.Audit
 lake build Level.Descent.Results
 ```
 
@@ -92,7 +93,7 @@ Section 7 of [Cinna Davis’s notes](https://github.com/1337isnot1337/collatz) g
 
 ## Use of AI
 
-Rahil Banthia directed the research. OpenAI’s GPT via Codex developed the Fourier estimates, the entropy argument and the count, wrote the Lean proofs and helped write the paper. Separate instances of GPT and Anthropic’s Claude Opus reviewed the arguments. The first paper also used Claude via Claude Code and Google’s Gemini via Antigravity. [The formalization record](https://github.com/anotb/collatz-density-local/blob/aeca071a5b02e89c5947f41018f67d0acfd660b0/formalization.yaml) gives details.
+Rahil Banthia directed the research. OpenAI’s GPT via Codex developed the Fourier estimates, the entropy argument and the count, wrote the Lean proofs and helped write the paper. Separate instances of GPT and Anthropic’s Claude Opus reviewed the arguments. The first paper also used Claude via Claude Code and Google’s Gemini via Antigravity. [The formalization record](https://github.com/anotb/collatz-density-local/blob/11411b546e6fe269463730e0ff381ae435297b89/formalization.yaml) gives details.
 
 ## License
 
